@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <title>Custom Login Page</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .login-container { background-color: #fff; padding: 40px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); text-align: center; width: 320px; }
+        h1 { color: #333; margin-bottom: 30px; }
+        .error { color: #fff; background-color: #e74c3c; padding: 12px; border-radius: 5px; margin-bottom: 20px; font-size: 14px; }
+        .logout { color: #fff; background-color: #2ecc71; padding: 12px; border-radius: 5px; margin-bottom: 20px; font-size: 14px; }
+        .input-group { margin-bottom: 20px; text-align: left; }
+        .input-group label { display: block; margin-bottom: 5px; color: #555; font-weight: bold; }
+        .input-group input { width: calc(100% - 22px); padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+        input[type="submit"] { width: 100%; padding: 12px; border: none; background: linear-gradient(to right, #6a11cb, #2575fc); color: white; border-radius: 5px; cursor: pointer; font-size: 16px; font-weight: bold; transition: opacity 0.3s; }
+        input[type="submit"]:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+<div class="login-container">
+    <h1>Login to Your Account 🧑‍💻</h1>
+
+    <!-- Login fail aythe, Spring Security ee page ki redirect chestundi
+         URL lo "?error" ane parameter add chesi.
+         `th:if="${param.error}"` anedi aa parameter unte ee div ni chupistundi. -->
+    <div th:if="${param.error}" class="error">
+        Sorry, wrong username or password. 😕
+    </div>
+
+    <!-- User logout ayyaka, Spring Security ee page ki redirect chestundi
+         URL lo "?logout" ane parameter add chesi. -->
+    <div th:if="${param.logout}" class="logout">
+        You have been logged out. See you soon! 👋
+    </div>
+
+    <!-- Ee form `POST /login` ki submit avutundi. Ee action URL ni
+         Spring Security's `UsernamePasswordAuthenticationFilter` chustu untundi. -->
+    <form th:action="@{/login}" method="post">
+        <div class="input-group">
+            <label for="username">Username:</label>
+            <!-- `name="username"` anedi default expected parameter name. -->
+            <input type="text" id="username" name="username" placeholder="Enter your username" required autofocus/>
+        </div>
+        <div class="input-group">
+            <label for="password">Password:</label>
+            <!-- `name="password"` anedi default expected parameter name. -->
+            <input type="password" id="password" name="password" placeholder="Enter your password" required/>
+        </div>
+        <!-- IMPORTANT: Thymeleaf + Spring Security kalisi unte,
+             CSRF token aatomatic ga ee form lo oka hidden field la add avutundi.
+             Manam em cheyalsina avasaram ledu! -->
+        <input type="submit" value="Log In"/>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+# Ee LDIF (LDAP Data Interchange Format) file, mana embedded LDAP server kosam
+# sample data ni define chestundi.
+# Manam rendu organizational units (ou=groups, ou=people) and
+# iddari users (admin, user) ni create chestunnam.
+
+# Base domain component
+dn: dc=springframework,dc=org
+objectclass: top
+objectclass: domain
+dc: springframework
+
+# "groups" organizational unit
+dn: ou=groups,dc=springframework,dc=org
+objectclass: top
+objectclass: organizationalUnit
+ou: groups
+
+# "people" organizational unit
+dn: ou=people,dc=springframework,dc=org
+objectclass: top
+objectclass: organizationalUnit
+ou: people
+
+# User 1: admin
+# DN (Distinguished Name) anedi ee user yokka unique identifier
+dn: uid=admin,ou=people,dc=springframework,dc=org
+objectclass: top
+objectclass: person
+objectclass: organizationalPerson
+objectclass: inetOrgPerson
+cn: Admin User
+sn: User
+uid: admin
+userPassword: password
+
+# User 2: user
+dn: uid=user,ou=people,dc=springframework,dc=org
+objectclass: top
+objectclass: person
+objectclass: organizationalPerson
+objectclass: inetOrgPerson
+cn: Normal User
+sn: User
+uid: user
+userPassword: password
+
+# Group 1: user group
+# Ee group lo 'admin' and 'user' iddaru members
+dn: cn=user,ou=groups,dc=springframework,dc=org
+objectclass: top
+objectclass: groupOfNames
+cn: user
+member: uid=admin,ou=people,dc=springframework,dc=org
+member: uid=user,ou=people,dc=springframework,dc=org
+
+# Group 2: admin group
+# Ee group lo 'admin' matrame member
+dn: cn=admin,ou=groups,dc=springframework,dc=org
+objectclass: top
+objectclass: groupOfNames
+cn: admin
+member: uid=admin,ou=people,dc=springframework,dc=org

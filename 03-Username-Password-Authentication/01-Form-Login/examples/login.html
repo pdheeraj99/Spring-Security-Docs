@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <title>Please Log In</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .login-container { background-color: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); text-align: center; }
+        h1 { color: #333; }
+        .error { color: #fff; background-color: #d9534f; padding: 10px; border-radius: 4px; margin-bottom: 20px; }
+        .logout { color: #fff; background-color: #5cb85c; padding: 10px; border-radius: 4px; margin-bottom: 20px; }
+        input[type="text"], input[type="password"] { width: calc(100% - 20px); padding: 10px; margin-bottom: 20px; border: 1px solid #ddd; border-radius: 4px; }
+        input[type="submit"] { width: 100%; padding: 10px; border: none; background-color: #007bff; color: white; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        input[type="submit"]:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+<div class="login-container">
+    <h1>Please Log In 🙏</h1>
+
+    <!--
+        th:if="${param.error}" -> Idi Thymeleaf syntax.
+        URL lo "error" ane parameter unte (e.g., /login?error), ee div chupinchu ani artham.
+        Login fail ayinappudu Spring Security aatomatic ga ee parameter ni add chestundi.
+    -->
+    <div th:if="${param.error}" class="error">
+        Oops! Invalid username or password. Please try again. 😕
+    </div>
+
+    <!--
+        th:if="${param.logout}" -> Idi kuda anthe.
+        User successfully logout ayyaka, Spring Security aatomatic ga ee parameter tho
+        login page ki redirect chestundi.
+    -->
+    <div th:if="${param.logout}" class="logout">
+        You have been logged out successfully. See you again! 👋
+    </div>
+
+    <!--
+        th:action="@{/login}" -> Ee form submit cheste, /login ane URL ki POST request cheyali.
+        Spring Security ee POST request ni chusi, authentication process start chestundi.
+    -->
+    <form th:action="@{/login}" method="post">
+        <div>
+            <!-- name="username" -> Chala important! Spring Security by default ee name tho unna input nunchi username teeskuntundi. -->
+            <input type="text" name="username" placeholder="Username" required autofocus/>
+        </div>
+        <div>
+            <!-- name="password" -> Idi kuda anthe. Password kosam ee name undali. -->
+            <input type="password" name="password" placeholder="Password" required/>
+        </div>
+        <!--
+            CSRF Token: th:action use cheste, Thymeleaf aatomatic ga oka hidden input field
+            tho CSRF token ni add chestundi. Manam em cheyakkarledu. Super cool! ✨
+        -->
+        <input type="submit" value="Log In" />
+    </form>
+</div>
+</body>
+</html>
